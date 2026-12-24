@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Calendrier</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#2B587C}a:hover{color:#22303C}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5FAFD; color: #22303C; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; display: flex; flex-direction: column; overflow: hidden">
+<div style="flex: 1; min-height: 0; padding: 26px 20px 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<button type="button" aria-label="Mois précédent" style="width: 44px; height: 44px; border: 0; background: transparent; color: #22303C; padding: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"></path></svg></button>
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Janvier 2027</h1>
+<button type="button" aria-label="Mois suivant" style="width: 44px; height: 44px; border: 0; background: transparent; color: #22303C; padding: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path></svg></button>
+</div>
+<div role="group" aria-label="Compte affiché" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="font-family: inherit; text-align: left; border: 0; background: {{ t.bg }}; color: {{ t.fg }}; border-radius: 19px; padding: 12px 14px; cursor: pointer"><span style="display: block; font-size: 12px; font-weight: 600">{{ t.name }}</span><span style="display: block; font-size: 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: -0.03em">{{ t.total }}</span><span style="display: block; font-size: 12px; font-weight: 600">{{ t.inc }}</span></button></sc-for>
+</div>
+<div style="background: #FFFFFF; border-radius: 25px; padding: 12px 10px; display: flex; flex-direction: column; gap: 6px">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 12px; font-weight: 600; color: #566471"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+<div></div><div></div><div></div><div></div>
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="31"><button type="button" onClick="{{ d.pick }}" aria-label="{{ d.label }}" aria-pressed="{{ d.on }}" style="font-family: inherit; height: 46px; padding: 0; border: 2px solid {{ d.ring }}; border-radius: 13px; background: {{ d.bg }}; color: {{ d.fg }}; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer"><span style="font-size: 12px; line-height: 15px; font-weight: 600; color: #22303C">{{ d.n }}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="{{ d.icon }}"></path></svg></button></sc-for>
+</div>
+</div>
+<div style="flex: 1; min-height: 0; background: #FFFFFF; border-radius: 25px 25px 0 0; padding: 14px 18px 0; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 28px"><h2 style="margin: 0; font-size: 16px; font-weight: 700">{{ title }}</h2>
+<sc-if value="{{ filtered }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ reset }}" style="font-family: inherit; height: 44px; margin: -8px 0; padding: 0; border: 0; background: transparent; color: #2B587C; font-size: 13px; font-weight: 600; cursor: pointer">Tout le mois</button></sc-if></div>
+<div style="flex: 1; min-height: 0; overflow-y: auto">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 0">
+<div style="width: 40px; height: 40px; flex: none; border-radius: 15px; background: {{ r.bg }}; color: {{ r.fg }}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="{{ r.icon }}"></path></svg></div>
+<div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 600">{{ r.name }}</div><div style="font-size: 12px; line-height: 1.4; color: #566471">{{ r.info }}</div></div>
+<div style="font-size: 15px; font-weight: 700; white-space: nowrap; color: {{ r.tint }}">{{ r.amount }}</div>
+</div>
+</sc-for>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0; font-size: 14px; color: #566471">Rien de prévu ce jour-là.</p></sc-if>
+</div>
+</div>
+</div>
+<nav aria-label="Navigation" style="height: 78px; flex: none; background: #FFFFFF; padding: 0 8px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; font-size: 12px; font-weight: 600">
+<a href="Main.dc.html" style="color: #566471; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"></path></svg><span>Accueil</span></a>
+<a href="Calendrier.dc.html" aria-current="page" style="color: #22303C; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"></path></svg><span>Calendrier</span></a>
+<a href="Ajouter.dc.html" aria-label="Ajouter une dépense" style="justify-self: center; width: 52px; height: 52px; border-radius: 27px; background: #2B587C; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path></svg></a>
+<a href="ADeux.dc.html" style="color: #566471; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"></path></svg><span>À deux</span></a>
+<a href="Annee.dc.html" style="color: #566471; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"></path></svg><span>Année</span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { day: 0, acc: 0 };
+renderVals() {
+const cat = {"logement": {"name": "Logement", "icon": "M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z", "bg": "#D5E6F5", "fg": "#2B587C", "mid": "#8DB9DC"}, "transport": {"name": "Transport", "icon": "M240,104H229.2L201.42,41.5A16,16,0,0,0,186.8,32H69.2a16,16,0,0,0-14.62,9.5L26.8,104H16a8,8,0,0,0,0,16h8v80a16,16,0,0,0,16,16H64a16,16,0,0,0,16-16V184h96v16a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V120h8a8,8,0,0,0,0-16ZM69.2,48H186.8l24.89,56H44.31ZM64,200H40V184H64Zm128,0V184h24v16Zm24-32H40V120H216ZM56,144a8,8,0,0,1,8-8H80a8,8,0,0,1,0,16H64A8,8,0,0,1,56,144Zm112,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,144Z", "bg": "#FFDFCB", "fg": "#94451F", "mid": "#F2AC82"}, "energie": {"name": "Énergie", "icon": "M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z", "bg": "#FBEDBB", "fg": "#705300", "mid": "#E8C95C"}, "telecom": {"name": "Télécom", "icon": "M140,204a12,12,0,1,1-12-12A12,12,0,0,1,140,204ZM237.08,87A172,172,0,0,0,18.92,87,8,8,0,0,0,29.08,99.37a156,156,0,0,1,197.84,0A8,8,0,0,0,237.08,87ZM205,122.77a124,124,0,0,0-153.94,0A8,8,0,0,0,61,135.31a108,108,0,0,1,134.06,0,8,8,0,0,0,11.24-1.3A8,8,0,0,0,205,122.77Zm-32.26,35.76a76.05,76.05,0,0,0-89.42,0,8,8,0,0,0,9.42,12.94,60,60,0,0,1,70.58,0,8,8,0,1,0,9.42-12.94Z", "bg": "#CFECEE", "fg": "#1F5F66", "mid": "#83C6CB"}, "abos": {"name": "Abonnements", "icon": "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm48.24-94.78-64-40A8,8,0,0,0,100,88v80a8,8,0,0,0,12.24,6.78l64-40a8,8,0,0,0,0-13.56ZM116,153.57V102.43L156.91,128Z", "bg": "#E7EFC6", "fg": "#53621C", "mid": "#B5C96F"}, "sport": {"name": "Sport", "icon": "M248,120h-8V88a16,16,0,0,0-16-16H208V64a16,16,0,0,0-16-16H168a16,16,0,0,0-16,16v56H104V64A16,16,0,0,0,88,48H64A16,16,0,0,0,48,64v8H32A16,16,0,0,0,16,88v32H8a8,8,0,0,0,0,16h8v32a16,16,0,0,0,16,16H48v8a16,16,0,0,0,16,16H88a16,16,0,0,0,16-16V136h48v56a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16v-8h16a16,16,0,0,0,16-16V136h8a8,8,0,0,0,0-16ZM32,168V88H48v80Zm56,24H64V64H88V192Zm104,0H168V64h24V175.82c0,.06,0,.12,0,.18s0,.12,0,.18V192Zm32-24H208V88h16Z", "bg": "#FBDADF", "fg": "#94364A", "mid": "#E99AA8"}, "epargne": {"name": "Épargne", "icon": "M192,116a12,12,0,1,1-12-12A12,12,0,0,1,192,116ZM152,64H112a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm96,48v32a24,24,0,0,1-24,24h-2.36l-16.21,45.38A16,16,0,0,1,190.36,224H177.64a16,16,0,0,1-15.07-10.62L160.65,208h-57.3l-1.92,5.38A16,16,0,0,1,86.36,224H73.64a16,16,0,0,1-15.07-10.62L46,178.22a87.69,87.69,0,0,1-21.44-48.38A16,16,0,0,0,16,144a8,8,0,0,1-16,0,32,32,0,0,1,24.28-31A88.12,88.12,0,0,1,112,32H216a8,8,0,0,1,0,16H194.61a87.93,87.93,0,0,1,30.17,37c.43,1,.85,2,1.25,3A24,24,0,0,1,248,112Zm-16,0a8,8,0,0,0-8-8h-3.66a8,8,0,0,1-7.64-5.6A71.9,71.9,0,0,0,144,48H112A72,72,0,0,0,58.91,168.64a8,8,0,0,1,1.64,2.71L73.64,208H86.36l3.82-10.69A8,8,0,0,1,97.71,192h68.58a8,8,0,0,1,7.53,5.31L177.64,208h12.72l18.11-50.69A8,8,0,0,1,216,152h8a8,8,0,0,0,8-8Z", "bg": "#CDEBE0", "fg": "#1E6350", "mid": "#78BFA6"}, "virement": {"name": "Versement", "icon": "M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z", "bg": "#E6E9EB", "fg": "#4B565E", "mid": "#AAB5BC"}, "revenu": {"name": "Revenus", "icon": "M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM232,132c0,13.22-30.79,28-72,28-3.73,0-7.43-.13-11.08-.37C170.49,151.77,184,139,184,124V105.74C213.87,110.19,232,122.27,232,132ZM72,150.25V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54v23.79A163,163,0,0,1,96,152,163,163,0,0,1,72,150.25Zm96-40.32V124c0,8.39-12.41,17.4-32,22.87V123.5C148.91,120.37,159.84,115.71,168,109.93ZM96,56c41.21,0,72,14.78,72,28s-30.79,28-72,28S24,97.22,24,84,54.79,56,96,56ZM24,124V109.93c8.16,5.78,19.09,10.44,32,13.57v23.37C36.41,141.4,24,132.39,24,124Zm64,48v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41v23.46C100.41,189.4,88,180.39,88,172Zm48,26.25V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54v23.79a165.45,165.45,0,0,1-48,0Zm64-3.38V171.5c12.91-3.13,23.84-7.79,32-13.57V172C232,180.39,219.59,189.4,200,194.87Z", "bg": "#C5EACF", "fg": "#1C6137", "mid": "#6DBB86"}};
+const T = 'Ton compte', ev = [[
+[1, 'Versement commun', -650, 'virement', 'Vers le compte commun'], [3, 'Téléphone', -20, 'telecom', 'Perso'], [8, 'Streaming', -18, 'abos', 'À deux'],
+[20, 'Assurance auto', -480, 'transport', 'À deux, une fois par an'], [25, 'Épargne', -200, 'epargne', 'Perso'], [27, 'Salaire', 2300, 'revenu', 'Entrée'], [28, 'Salle de sport', -32, 'sport', 'Perso']
+], [
+[1, 'Ton versement', 650, 'virement', 'Entrée'], [1, 'Versement de Sam', 650, 'virement', 'Entrée'], [5, 'Loyer', -1100, 'logement', 'À deux'], [12, 'Électricité', -140, 'energie', 'À deux'], [15, 'Internet', -60, 'telecom', 'À deux']
+]];
+const row = (e, info) => Object.assign({}, cat[e[3]], { name: e[1], info: info, amount: (e[2] > 0 ? '+' : '−') + Math.abs(e[2]).toLocaleString('fr-FR') + ' €', tint: e[2] > 0 ? '#1C6137' : '#22303C' });
+const sel = this.state.day, a = this.state.acc, days = [];
+for (let n = 1; n <= 31; n++) {
+const es = ev[a].filter((e) => e[0] === n), c = es.length ? cat[es[0][3]] : null, on = sel === n;
+days.push({ n: n, on: on, icon: c ? c.icon : '', bg: c ? c.bg : 'transparent', fg: c ? c.fg : '#22303C', ring: on ? '#22303C' : 'transparent', label: n + ' janvier' + es.map((e) => ', ' + e[1]).join(''), pick: () => this.setState({ day: on ? 0 : n }) });
+}
+const rows = ev[a].filter((e) => !sel || e[0] === sel).map((e) => row(e, e[0] + ' janv. · ' + e[4]));
+const tabs = [['Ton compte', '−1 400 €', '+2 300 € d’entrées'], ['Compte commun', '−1 300 €', '+1 300 € d’entrées']].map((t, i) => ({ name: t[0], total: t[1], inc: t[2], on: a === i, bg: a === i ? '#CBE5F5' : '#FFFFFF', fg: a === i ? '#22303C' : '#22303C', pick: () => this.setState({ acc: i, day: 0 }) }));
+return { days: days, rows: rows, tabs: tabs, filtered: sel > 0, empty: rows.length === 0, title: sel ? sel + ' janvier' : 'Tout le mois', reset: () => this.setState({ day: 0 }) };
+}
+}
+</script>
+</body>
+</html>
