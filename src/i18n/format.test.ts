@@ -1,4 +1,4 @@
-import examples from '../../../docs/calculation-examples.json';
+import examples from '../../docs/calculation-examples.json';
 import {
   formatAmount,
   formatLongDate,

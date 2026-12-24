@@ -46,7 +46,8 @@
     "android": "expo start --android",
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "types": "npx supabase@latest gen types --remote > src/lib/database.types.ts"
   },
   "private": true
 }

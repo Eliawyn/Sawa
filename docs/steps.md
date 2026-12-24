@@ -7,8 +7,7 @@ One step per conversation. Each step ends with passing tests, a trial on iPhone 
 To do:
 
 - Check Node (22.13 or later), Git and the Expo sign-in (`npx expo whoami`).
-- Create the app in `mobile/` with Expo SDK 58 (`npx create-expo-app@latest mobile --template default@sdk-58`), then remove the sample code. If the template creates a Git repository in `mobile/`, delete it.
-- Copy the root `.env` to `mobile/.env`.
+- Create the app at the root of the repository with Expo SDK 58 (template `default@sdk-58`), without the sample code.
 - Install the theme, font and icons, then create the shared components: card, button, field, segmented control, category badge.
 - Set up both languages as described in `docs/i18n.md`: detection, stored choice, translation files, formatting helpers, and the test that compares the two files.
 - Link Supabase with the CLI (`npx supabase@latest login`, `init`, `link`). Check the syntax of the installed version with `--help`. List the migrations already applied online (see below), then apply the migration after approval. Then generate the TypeScript types.
@@ -28,7 +27,7 @@ Done when:
 
 ## Step 2: Calculations
 
-To do: the functions in `mobile/src/calculations/`, with tests, without any screen.
+To do: the functions in `src/calculations/`, with tests, without any screen.
 
 Done when:
 

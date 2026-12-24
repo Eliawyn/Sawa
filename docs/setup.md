@@ -96,7 +96,6 @@ You can write to it in French: it answers in French and writes the code in Engli
 ## 6. Test on the iPhones
 
 ```bash
-cd mobile
 npm run phone
 ```
 
@@ -114,7 +113,7 @@ When the step is approved, ask Claude Code to commit. Then open a new conversati
 | --- | --- |
 | "Project is incompatible with this version of Expo Go" | Expo Go only accepts the [latest Expo version](https://docs.expo.dev/troubleshooting/expo-go-version-mismatch/), 58 as of 24 December 2026. Update Expo Go, then ask Claude Code to upgrade the project. |
 | Expo Go asks you to sign in | Check that the Mac (`npx expo whoami`) and the iPhone use the same Expo account. |
-| The app does not load after scanning | Check that the Mac and the iPhone are on the same Wi-Fi, without a VPN. Otherwise, try `npx expo start --tunnel` in `mobile`. |
+| The app does not load after scanning | Check that the Mac and the iPhone are on the same Wi-Fi, without a VPN. Otherwise, try `npx expo start --tunnel` |
 | "Email address not authorized" | **Confirm email** is still on in Supabase. |
 | Google sign-in does not return to the app | Check that the app was started with `npm run phone` and that the three addresses listed under `additional_redirect_urls` in `supabase/config.jsonc` are in Supabase, under **Authentication > URL Configuration > Redirect URLs**. Otherwise, continue with email. |
 

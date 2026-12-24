@@ -1,6 +1,6 @@
 function required(name: string, value: string | undefined): string {
   if (!value) {
-    throw new Error(`${name} is missing. Copy the root .env file to mobile/.env, then restart Expo.`);
+    throw new Error(`${name} is missing. Copy .env.example to .env and fill it in, then restart Expo.`);
   }
   return value;
 }

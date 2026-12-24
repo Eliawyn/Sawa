@@ -1,9 +1,35 @@
+# Dependencies
+node_modules/
+
+# Secrets
 .env
 .env.local
-**/.env
-**/.env.local
-.DS_Store
-node_modules/
+.env.*.local
+
+# Expo
 .expo/
+dist/
+expo-env.d.ts
+
+# Generated native projects
+/ios
+/android
+
+# Signing keys
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Supabase
 supabase/.temp/
 supabase/.branches/
+
+# Logs and caches
+npm-debug.*
+*.tsbuildinfo
+
+# macOS
+.DS_Store
