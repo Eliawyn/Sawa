@@ -1,7 +1,6 @@
-export type Locale = 'fr' | 'en';
+import { firstDay, type IsoDate, type IsoMonth } from '@/calculations/dates';
 
-/** A date without a time, such as "2027-01-31". */
-export type IsoDate = string;
+export type Locale = 'fr' | 'en';
 
 const INTL_LOCALE: Record<Locale, string> = { fr: 'fr-BE', en: 'en-GB' };
 
@@ -11,6 +10,21 @@ export function formatAmount(cents: number, locale: Locale): string {
   return new Intl.NumberFormat(INTL_LOCALE[locale], {
     style: 'currency',
     currency: 'EUR',
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(cents / 100);
+}
+
+/** "+2 300 €" or "−20 €", with a real minus sign. */
+export function formatSignedAmount(cents: number, locale: Locale): string {
+  return `${cents < 0 ? '−' : '+'}${formatAmount(Math.abs(cents), locale)}`;
+}
+
+/** What an amount field shows: "1368" or "12,50", without the currency. */
+export function formatAmountInput(cents: number, locale: Locale): string {
+  const digits = cents % 100 === 0 ? 0 : 2;
+  return new Intl.NumberFormat(INTL_LOCALE[locale], {
+    useGrouping: false,
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   }).format(cents / 100);
@@ -27,6 +41,36 @@ export function formatPercent(percent: number, locale: Locale): string {
 /** "1er janvier", "2 janvier" or "1 January". */
 export function formatLongDate(date: IsoDate, locale: Locale): string {
   return formatDayAndMonth(date, locale, 'long');
+}
+
+/** "1er janvier 2027" or "1 January 2027". */
+export function formatFullDate(date: IsoDate, locale: Locale): string {
+  return `${formatLongDate(date, locale)} ${date.slice(0, 4)}`;
+}
+
+/** "Janvier 2027" or "January 2027", for titles. */
+export function formatMonthTitle(month: IsoMonth, locale: Locale): string {
+  const name = formatMonthName(month, locale);
+  return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${month.slice(0, 4)}`;
+}
+
+/** "janvier" or "January", inside a sentence. */
+export function formatMonthName(month: IsoMonth, locale: Locale): string {
+  return new Intl.DateTimeFormat(INTL_LOCALE[locale], { month: 'long', timeZone: 'UTC' }).format(
+    toUtcDate(firstDay(month)),
+  );
+}
+
+/** One letter per day, Monday first. */
+export function weekdayInitials(locale: Locale): string[] {
+  const format = new Intl.DateTimeFormat(INTL_LOCALE[locale], {
+    weekday: 'short',
+    timeZone: 'UTC',
+  });
+  // 4 January 2027 is a Monday.
+  return Array.from({ length: 7 }, (_, i) =>
+    format.format(new Date(Date.UTC(2027, 0, 4 + i))).charAt(0).toUpperCase(),
+  );
 }
 
 /** "1 janv." or "1 Jan". */
