@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Together, not linked yet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#2B587C}a:hover{color:#22303C}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5FAFD; color: #22303C; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; display: flex; flex-direction: column; overflow: hidden">
+<div style="flex: 1; min-height: 0; padding: 26px 20px 0; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">À deux</h1>
+<div style="background: #CBE5F5; color: #22303C; border-radius: 29px; padding: 24px 22px; display: flex; flex-direction: column; gap: 12px">
+<div aria-hidden="true" style="display: flex; color: #22303C"><span style="width: 60px; height: 60px; border-radius: 30px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 256 256" fill="currentColor"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"></path></svg></span><span style="width: 60px; height: 60px; border-radius: 30px; background: #FFDCC8; margin-left: -12px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path></svg></span></div>
+<div style="font-size: 26px; line-height: 1.2; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: -0.03em">Partagez vos dépenses fixes</div>
+<div style="font-size: 15px; line-height: 1.45">Indique qui paie quoi, et l'app vous aide à trouver l'équilibre. Tes dépenses perso restent privées.</div>
+</div>
+<div style="background: #FFFFFF; border-radius: 25px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700">Invite ton ou ta partenaire</h2>
+<sc-if value="{{ fresh }}" hint-placeholder-val="{{ true }}"><div style="font-size: 14px; line-height: 1.45; color: #566471">Crée un code et envoie-le par message.</div><button type="button" onClick="{{ create }}" style="font-family: inherit; height: 50px; border: 0; border-radius: 17px; background: #2B587C; color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer">Créer un code</button></sc-if>
+<sc-if value="{{ made }}" hint-placeholder-val="{{ false }}"><div style="background: #F5FAFD; border-radius: 17px; padding: 14px; text-align: center; font-size: 26px; letter-spacing: 0.08em; font-weight: 700">7F3A9 C21D4</div><div style="font-size: 14px; line-height: 1.45; color: #566471">Valable 7 jours. En attente de sa réponse.</div><button type="button" style="font-family: inherit; height: 50px; border: 0; border-radius: 17px; background: #2B587C; color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer">Partager le code</button></sc-if>
+</div>
+<div style="background: #FFFFFF; border-radius: 25px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<label for="code" style="font-size: 16px; font-weight: 700">Tu as reçu un code ?</label>
+<div style="display: flex; gap: 8px"><input id="code" type="text" placeholder="Saisis-le ici" style="font-family: inherit; flex: 1; min-width: 0; box-sizing: border-box; height: 50px; padding: 0 14px; border: 0; border-radius: 17px; background: #F5FAFD; color: #22303C; font-size: 16px"><a href="Together.dc.html" style="height: 50px; padding: 0 18px; border-radius: 17px; background: #CBE5F5; color: #22303C; text-decoration: none; display: flex; align-items: center; font-size: 15px; font-weight: 600">Rejoindre</a></div>
+</div>
+</div>
+<nav aria-label="Navigation" style="height: 78px; flex: none; background: #FFFFFF; padding: 0 8px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; font-size: 12px; font-weight: 600">
+<a href="Home.dc.html" style="color: #566471; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"></path></svg><span>Accueil</span></a>
+<a href="Calendar.dc.html" style="color: #566471; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"></path></svg><span>Calendrier</span></a>
+<a href="AddMovement.dc.html" aria-label="Ajouter une dépense" style="justify-self: center; width: 52px; height: 52px; border-radius: 27px; background: #2B587C; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path></svg></a>
+<a href="Together.dc.html" aria-current="page" style="color: #22303C; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"></path></svg><span>À deux</span></a>
+<a href="Year.dc.html" style="color: #566471; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" fill="currentColor"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"></path></svg><span>Année</span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { made: false };
+renderVals() {
+return { fresh: !this.state.made, made: this.state.made, create: () => this.setState({ made: true }) };
+}
+}
+</script>
+</body>
+</html>

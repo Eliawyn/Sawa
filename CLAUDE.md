@@ -1,44 +1,50 @@
-# App de dépenses fixes
+# Sawa
 
-App mobile (iPhone d'abord, Android ensuite) qui dit combien avoir sur son compte en début de mois pour payer ses dépenses fixes, seul ou à deux. Le propriétaire connaît bien React et parle français : réponds en français.
+Mobile app (iPhone first, Android later) that tells you how much to have on your account at the start of the month to pay your fixed expenses, alone or as a couple. The app is in French and English.
 
-## Où trouver quoi
+The owner knows React well and speaks French: **talk to them in French, write everything in the repository in English** (code, comments, file names, docs, tests, database, commit messages). The only French text in the code lives in `mobile/src/i18n/locales/fr.json`.
 
-- `docs/cahier-des-charges.md` : règles de calcul, écrans, confidentialité. Fait foi sur le comportement.
-- `docs/etapes.md` : étapes de construction et critères de réussite.
-- `docs/exemple-calculs.json` : données et résultats attendus, à reprendre dans les tests.
-- `docs/design/ecrans/*.png` : image de chaque écran et de ses états. Fait foi sur l'apparence.
-- `docs/design/maquettes/*.dc.html` : source des maquettes (tailles, espacements, textes). À lire comme référence, pas à copier : c'est du HTML, pas du React Native. `docs/design/theme.ts` prime pour les couleurs.
-- `docs/design/theme.ts` : thème à copier dans l'app.
-- `docs/apres-v1/` : idée des paysages pour après la version 1 (images et script Python qui les dessine). **Ne rien en construire avant l'étape 8**, même si cela semble facile.
-- `supabase/migrations/` : structure de la base. La première migration a été testée sur Postgres 16.
+## Where to find things
 
-En cas de contradiction entre ces documents, demande avant de choisir.
+- `docs/spec.md`: calculation rules, screens, privacy. Authoritative on behavior.
+- `docs/steps.md`: build steps and success criteria.
+- `docs/i18n.md`: how the two languages work, vocabulary to use, database error codes.
+- `docs/calculation-examples.json`: data and expected results, to reuse in tests.
+- `docs/design/screens/*.png`: picture of each screen and its states. Authoritative on appearance. They show the French version.
+- `docs/design/mockups/*.dc.html`: mockup source (sizes, spacing, French wording). Read it as a reference, do not copy it: it is HTML, not React Native. `docs/design/theme.ts` wins for colors.
+- `docs/design/theme.ts`: theme to copy into the app.
+- `docs/after-v1/`: landscape idea for after version 1 (images and the Python script that draws them). **Build none of it before step 8**, even if it looks easy.
+- `docs/setup.md`: what the owner had to set up. Already done.
+- `supabase/migrations/`: database structure. The first migration was tested on Postgres 16.
 
-## Technique
+If these documents contradict each other, ask before choosing.
 
-- L'app Expo est dans `mobile/`. TypeScript strict, Expo Router, supabase-js.
-- **Expo SDK 58**, car Expo Go sur l'App Store n'ouvre que la dernière version. Vérifie la documentation de cette version avant d'utiliser une API : https://docs.expo.dev/llms.txt
-- Installe les paquets de l'app avec `npx expo install`, jamais une version au hasard.
-- Jusqu'à l'étape 6, n'ajoute aucune librairie native absente d'Expo Go.
-- Icônes : `phosphor-react-native`. Le nom enregistré dans `categories.icon` est celui de Phosphor (`piggy-bank`).
-- Police : Plus Jakarta Sans.
-- Les calculs (échéances, prévision, lissage, équilibre, bilan) sont des fonctions pures dans `mobile/src/calculs/`, sans React ni Supabase, avec des tests.
+## Technical
 
-## Règles à ne pas enfreindre
+- The Expo app is in `mobile/`. Strict TypeScript, Expo Router, supabase-js.
+- **Expo SDK 58**, because Expo Go on the App Store only opens the latest version. Check the documentation for that version before using an API: https://docs.expo.dev/llms.txt
+- Install app packages with `npx expo install`, never a random version.
+- Until step 6, add no native library that is missing from Expo Go.
+- Icons: `phosphor-react-native`. The name stored in `categories.icon` is the Phosphor name (`piggy-bank`).
+- Font: Plus Jakarta Sans.
+- Calculations (occurrences, forecast, spreading, balance, review) are pure functions in `mobile/src/calculations/`, without React or Supabase, with tests. They return numbers, dates and keys, never sentences.
 
-- Une seule étape à la fois. À la fin, lance les tests et la vérification TypeScript, puis explique comment tester sur iPhone.
-- Montants en centimes, en nombres entiers. Format à l'affichage : `1 368 €`.
-- Les dates d'échéance sont des dates sans heure (`2027-01-31`). Ne les convertis jamais en UTC.
-- Chaque échéance se calcule depuis `first_date`. Avec `valid_from`, ignore les échéances antérieures sans changer le point de départ.
-- Un montant qui change à partir d'une date passe par `change_amount` ; une correction modifie la ligne.
-- Ne désactive jamais Row Level Security et ne contourne pas un refus de la base. Toute nouvelle table a ses règles et ses `grant` explicites.
-- N'utilise jamais la clé secrète Supabase dans l'app. Ne committe jamais `.env`.
-- Toute modification de la base est une nouvelle migration. Ne modifie pas une migration déjà appliquée.
-- Avant toute commande qui modifie la base en ligne, montre-la et attends l'accord.
-- Aucune couleur en dur dans les écrans : tout passe par le thème.
-- Garde la carte principale de l'accueil dans un composant séparé : elle sera remplacée par le paysage après la version 1.
-- Textes en français, tutoiement, phrases courtes. Boutons d'au moins 44 points, avec un nom lisible par VoiceOver.
-- « Sam » et les montants des maquettes sont des exemples : affiche le prénom et les données réels.
-- Le nom de l'app n'est pas choisi. Lis-le à un seul endroit (`mobile/src/config.ts`), sans l'écrire dans les écrans.
-- Prévois les états vides, le chargement et l'absence de réseau.
+## Rules not to break
+
+- One step at a time. At the end, run the tests and the TypeScript check, then explain how to test on iPhone.
+- Amounts in cents, as integers.
+- Due dates are dates without a time (`2027-01-31`). Never shift them through a time zone.
+- Every occurrence is computed from `first_date`. With `valid_from`, ignore earlier occurrences without changing the starting point.
+- An amount that changes from a given date goes through `change_amount`; a correction edits the row.
+- No user-facing text in components, calculations or the database: everything goes through the translation files, in French and in English, in the same change. This includes accessibility labels, error messages, and default categories and accounts.
+- Format every amount and date with the shared helpers in `mobile/src/i18n/format.ts`: `1 368 €` in French, `€1,368` in English. Never build them by hand.
+- Never disable Row Level Security and never work around a refusal from the database. Every new table has its own policies and explicit `grant`s.
+- Never use the Supabase secret key in the app. Never commit `.env`.
+- Every database change is a new migration. Never edit a migration that has already been applied.
+- Before any command that changes the online database, show it and wait for approval.
+- No hard-coded colors in screens: everything goes through the theme.
+- Keep the main card of the home screen in its own component: the landscape will replace it after version 1.
+- French copy says "tu". Short sentences in both languages. Buttons at least 44 points high, with a name VoiceOver can read. Layouts must hold in both languages and with larger text.
+- "Sam" and the amounts in the mockups are examples: show the real first name and data.
+- The app name is Sawa for now. Read it from one place (`mobile/src/config.ts`), never write it in screens or translation files.
+- Handle empty states, loading and no network.

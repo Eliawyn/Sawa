@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#2B587C}a:hover{color:#22303C}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5FAFD; color: #22303C; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; display: flex; flex-direction: column; overflow: hidden">
+<div style="height: 100%; box-sizing: border-box; padding: 24px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #CBE5F5; border-radius: 34px; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px">
+<div aria-hidden="true" style="display: flex; gap: 8px"><span style="width: 52px; height: 52px; border-radius: 19px; background: #FFFFFF; color: #2B587C; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"></path></svg></span><span style="width: 52px; height: 52px; border-radius: 19px; background: #FFDCC8; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 256 256" fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"></path></svg></span><span style="width: 52px; height: 52px; border-radius: 19px; background: #D6ECD9; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 256 256" fill="currentColor"><path d="M192,116a12,12,0,1,1-12-12A12,12,0,0,1,192,116ZM152,64H112a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm96,48v32a24,24,0,0,1-24,24h-2.36l-16.21,45.38A16,16,0,0,1,190.36,224H177.64a16,16,0,0,1-15.07-10.62L160.65,208h-57.3l-1.92,5.38A16,16,0,0,1,86.36,224H73.64a16,16,0,0,1-15.07-10.62L46,178.22a87.69,87.69,0,0,1-21.44-48.38A16,16,0,0,0,16,144a8,8,0,0,1-16,0,32,32,0,0,1,24.28-31A88.12,88.12,0,0,1,112,32H216a8,8,0,0,1,0,16H194.61a87.93,87.93,0,0,1,30.17,37c.43,1,.85,2,1.25,3A24,24,0,0,1,248,112Zm-16,0a8,8,0,0,0-8-8h-3.66a8,8,0,0,1-7.64-5.6A71.9,71.9,0,0,0,144,48H112A72,72,0,0,0,58.91,168.64a8,8,0,0,1,1.64,2.71L73.64,208H86.36l3.82-10.69A8,8,0,0,1,97.71,192h68.58a8,8,0,0,1,7.53,5.31L177.64,208h12.72l18.11-50.69A8,8,0,0,1,216,152h8a8,8,0,0,0,8-8Z"></path></svg></span></div>
+<h1 style="margin: 0; font-size: 28px; line-height: 1.15; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: -0.03em">Tes dépenses fixes, sans surprise</h1>
+<div style="font-size: 15px; line-height: 1.45">Vois chaque mois ce qu'il te faut, seul ou à deux.</div>
+</div>
+<div style="background: #FFFFFF; border-radius: 25px; padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 12px">
+<div role="group" aria-label="Connexion ou inscription" style="background: #F5FAFD; border-radius: 19px; padding: 4px; display: flex; gap: 4px"><sc-for list="{{ modes }}" as="m" hint-placeholder-count="3"><button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="flex: 1; min-width: 0; font-family: inherit; height: 44px; padding: 0 4px; border: 0; border-radius: 15px; background: {{ m.bg }}; color: {{ m.fg }}; font-size: 13px; font-weight: 600; cursor: pointer">{{ m.label }}</button></sc-for></div>
+<sc-if value="{{ signup }}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Prénom<input type="text" autocomplete="given-name" style="font-family: inherit; box-sizing: border-box; width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 17px; background: #F5FAFD; color: #22303C; font-size: 16px; font-weight: 600"></label></sc-if>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">E-mail<input type="email" autocomplete="email" placeholder="toi@exemple.be" style="font-family: inherit; box-sizing: border-box; width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 17px; background: #F5FAFD; color: #22303C; font-size: 16px; font-weight: 600"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Mot de passe<input type="password" autocomplete="current-password" style="font-family: inherit; box-sizing: border-box; width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 17px; background: #F5FAFD; color: #22303C; font-size: 16px; font-weight: 600"></label>
+<sc-if value="{{ signup }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #566471">8 caractères au minimum</div></sc-if>
+<sc-if value="{{ login }}" hint-placeholder-val="{{ true }}"><button type="button" style="align-self: flex-start; font-family: inherit; height: 44px; margin: -8px 0; padding: 0; border: 0; background: transparent; color: #2B587C; font-size: 14px; font-weight: 600; cursor: pointer">Mot de passe oublié ?</button></sc-if>
+<sc-if value="{{ login }}" hint-placeholder-val="{{ true }}"><a href="Home.dc.html" style="height: 54px; border-radius: 19px; background: #2B587C; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600">Se connecter</a></sc-if><sc-if value="{{ signup }}" hint-placeholder-val="{{ false }}"><a href="GuidedStart.dc.html" style="height: 54px; border-radius: 19px; background: #2B587C; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600">Créer mon compte</a></sc-if>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #566471"><span style="flex: 1; height: 1px; background: #D9E9F3"></span>ou<span style="flex: 1; height: 1px; background: #D9E9F3"></span></div>
+<a href="Home.dc.html" style="height: 52px; box-sizing: border-box; border: 2px solid #D9E9F3; border-radius: 19px; background: #FFFFFF; color: #22303C; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600">Continuer avec Google</a>
+</div>
+<div style="margin-top: auto; font-size: 13px; line-height: 1.45; color: #566471; text-align: center">Tes dépenses perso ne sont visibles que par toi.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { mode: 0 };
+renderVals() {
+const up = this.state.mode === 1;
+return { signup: up, login: !up,
+modes: ['Se connecter', 'Créer un compte'].map((l, i) => ({ label: l, on: this.state.mode === i, bg: this.state.mode === i ? '#FFFFFF' : 'transparent', fg: this.state.mode === i ? '#22303C' : '#566471', pick: () => this.setState({ mode: i }) })) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,22 +1,22 @@
-// Thème « Ciel et pêche ». Seul fichier où les couleurs sont écrites en dur.
+// "Sky and peach" theme. The only file where colors are hard-coded.
 export const theme = {
-  font: 'Plus Jakarta Sans', // graisses 500, 600, 700
+  font: 'Plus Jakarta Sans', // weights 500, 600, 700
   colors: {
-    background: '#F5FAFD', // fond de l’écran
-    card: '#FFFFFF', // cartes
-    text: '#22303C', // texte
-    textMuted: '#566471', // texte secondaire
-    link: '#2B587C', // liens
-    me: '#CBE5F5', // carte principale, soi
-    partner: '#FFDCC8', // partenaire, sommes à mettre de côté
-    joint: '#D6ECD9', // compte commun
-    primary: '#2B587C', // boutons, choix actifs
-    onPrimary: '#FFFFFF', // texte sur bouton
-    bar: '#D9E9F3', // mois normaux, séparateurs
-    barHigh: '#F2AC82', // mois lourds
-    income: '#1C6137', // entrées d’argent
-    danger: '#A3344A', // manque, suppression
-    switchOff: '#A3ABA6', // interrupteur éteint
+    background: '#F5FAFD', // screen background
+    card: '#FFFFFF', // cards
+    text: '#22303C', // text
+    textMuted: '#566471', // secondary text
+    link: '#2B587C', // links
+    me: '#CBE5F5', // main card, me
+    partner: '#FFDCC8', // partner, money to set aside
+    joint: '#D6ECD9', // joint account
+    primary: '#2B587C', // buttons, active choices
+    onPrimary: '#FFFFFF', // text on buttons
+    bar: '#D9E9F3', // normal months, separators
+    barHigh: '#F2AC82', // heavy months
+    income: '#1C6137', // income
+    danger: '#A3344A', // shortfall, deletion
+    switchOff: '#A3ABA6', // switch off
   },
   radius: { chip: 13, tile: 15, button: 19, card: 25, hero: 29 },
   spacing: { screen: 20, card: 18, gap: 14 },
@@ -24,8 +24,8 @@ export const theme = {
   minTouch: 44,
 } as const;
 
-// Clés identiques à la colonne categories.color de la base.
-// bg : pastille ; fg : icône ; mid : barres et graphiques.
+// Same keys as the categories.color column in the database.
+// bg: badge; fg: icon; mid: bars and charts.
 export const categoryColors = {
   blue: { bg: '#D5E6F5', fg: '#2B587C', mid: '#8DB9DC' },
   orange: { bg: '#FFDFCB', fg: '#94451F', mid: '#F2AC82' },
