@@ -1,4 +1,4 @@
-import { Tabs } from 'expo-router';
+import { router, Tabs } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -43,10 +43,18 @@ export default function TabsLayout() {
       />
       <Tabs.Screen
         name="add"
+        // The button opens a form on top of the tabs: it is not a tab of its own.
+        listeners={{
+          tabPress: (event) => {
+            event.preventDefault();
+            router.push('/movement');
+          },
+        }}
         options={{
           title: t('tabs.add'),
           tabBarAccessibilityLabel: t('tabs.add'),
-          tabBarShowLabel: false,
+          // tabBarShowLabel would only apply while this tab is open.
+          tabBarLabel: () => null,
           tabBarIcon: AddIcon,
           tabBarIconStyle: styles.addIcon,
         }}

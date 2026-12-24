@@ -142,3 +142,14 @@ test('the coming month is shown from the 20th', () => {
   expect(monthToPrepare('2026-12-19')).toBe('2026-12');
   expect(monthToPrepare('2026-12-20')).toBe('2027-01');
 });
+
+test('tells when only income is left this month', () => {
+  const movements = [
+    movement({ kind: 'income', amountCents: 200000, firstDate: '2027-01-27' }),
+    movement({ amountCents: 90000, firstDate: '2027-01-05' }),
+  ];
+  const run = (today: string) =>
+    forecastMonth({ movements, account: MY_ACCOUNT, month: JANUARY, today, balance: null });
+  expect(run('2027-01-05')).toMatchObject({ outgoingLeft: true, needed: 90000 });
+  expect(run('2027-01-06')).toMatchObject({ outgoingLeft: false, needed: 0 });
+});

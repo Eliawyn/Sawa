@@ -20,10 +20,21 @@ const AUTH_ERRORS: Record<string, ErrorKey> = {
   weak_password: 'errors.passwordWeak',
 };
 
+// Raised by our own database functions, as the message of the error.
+const DATABASE_ERRORS: Record<string, ErrorKey> = {
+  category_not_allowed: 'errors.categoryNotAllowed',
+  date_out_of_range: 'errors.dateOutOfRange',
+  movement_not_found: 'errors.movementNotFound',
+  sign_in_required: 'errors.signInRequired',
+};
+
 /** Turns any error into the key of a message to show. Unknown errors are logged. */
 export function errorKey(error: unknown): ErrorKey {
   const { code, name, message } = (error ?? {}) as Partial<Record<string, unknown>>;
   if (typeof code === 'string' && Object.hasOwn(AUTH_ERRORS, code)) return AUTH_ERRORS[code];
+  if (typeof message === 'string' && Object.hasOwn(DATABASE_ERRORS, message)) {
+    return DATABASE_ERRORS[message];
+  }
   if (
     name === 'AuthRetryableFetchError' ||
     /network request failed|failed to fetch/i.test(String(message ?? ''))

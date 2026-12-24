@@ -1,16 +1,20 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { signOut } from '@/auth/auth-actions';
 import { useSession } from '@/auth/session-provider';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
-import { IconButton } from '@/components/icon-button';
+import { Card } from '@/components/card';
+import { Icon } from '@/components/icon';
+import { IconBadge } from '@/components/icon-badge';
 import { Screen } from '@/components/screen';
+import { ScreenHeader } from '@/components/screen-header';
 import { ErrorView, LoadingView } from '@/components/status-view';
 import { errorKey, type ErrorKey } from '@/lib/error-message';
+import { theme } from '@/theme';
 
 import { LanguageCard } from './language-card';
 import { NameCard } from './name-card';
@@ -42,19 +46,27 @@ function ProfileContent({ userId, email }: { userId: string; email: string }) {
   }
 
   return (
-    <Screen>
-      <View style={styles.header}>
-        <AppText variant="title" style={styles.title}>
-          {t('profile.title')}
-        </AppText>
-        <IconButton icon="x" label={t('common.close')} onPress={() => router.back()} />
-      </View>
+    <Screen inSheet>
+      <ScreenHeader title={t('profile.title')} />
 
       {state.status === 'loading' && <LoadingView />}
       {state.status === 'error' && <ErrorView error={state.error} onRetry={retry} />}
       {state.status === 'ready' && (
         <NameCard name={state.profile.displayName} email={email} onSave={saveName} />
       )}
+      <Card style={styles.links}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('categoryEditor.title')}
+          onPress={() => router.push('/categories')}
+          style={styles.link}>
+          <IconBadge icon="squares-four" background={theme.colors.joint} />
+          <AppText variant="strong" style={styles.title}>
+            {t('categoryEditor.title')}
+          </AppText>
+          <Icon name="caret-right" size={18} />
+        </Pressable>
+      </Card>
       <LanguageCard />
 
       <View style={styles.footer}>
@@ -75,7 +87,14 @@ function ProfileContent({ userId, email }: { userId: string; email: string }) {
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  links: { paddingVertical: 8 },
+  link: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 8,
+    minHeight: theme.minTouch,
+  },
   title: { flex: 1 },
   footer: { marginTop: 'auto', gap: 10 },
   error: { textAlign: 'center' },

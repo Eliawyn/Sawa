@@ -3,7 +3,9 @@ import {
   addMonths,
   dayOfMonth,
   daysBetween,
+  daysInMonth,
   firstDay,
+  isoDate,
   maxDate,
   minDate,
   monthOf,
@@ -102,3 +104,22 @@ export function monthlyAnchor(day: number, today: IsoDate): IsoDate {
   }
 }
 
+
+/** This day of the year, this month at the earliest: a yearly bill already paid comes back next year. */
+export function yearlyAnchor(day: number, month: number, today: IsoDate): IsoDate {
+  const thisYear = Number(today.slice(0, 4));
+  let year = isoDate(thisYear, month, 1) < firstDay(monthOf(today)) ? thisYear + 1 : thisYear;
+  // 29 February starts in the last leap year, so that it comes back in the next one.
+  while (day > daysInMonth(year, month) && isLeapDay(day, month)) year--;
+  return isoDate(year, month, day);
+}
+
+/** Whether a day exists in a month, 29 February included. */
+export function isDayOfYear(day: number, month: number): boolean {
+  if (month < 1 || month > 12 || day < 1) return false;
+  return day <= daysInMonth(2028, month);
+}
+
+function isLeapDay(day: number, month: number): boolean {
+  return day === 29 && month === 2;
+}

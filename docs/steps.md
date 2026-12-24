@@ -31,8 +31,8 @@ To do: the functions in `src/calculations/`, with tests, without any screen.
 
 Done when:
 
-- [ ] Every result in `docs/calculation-examples.json` is reproduced.
-- [ ] Also tested: the 29th, 30th and 31st, leap years, weeks, the end date, `valid_from`, an empty account, a split specific to one expense, a negative suggested contribution, and rounding of shares (the sum stays equal to the total).
+- [x] Every result in `docs/calculation-examples.json` is reproduced.
+- [x] Also tested: the 29th, 30th and 31st, leap years, weeks, the end date, `valid_from`, an empty account, a split specific to one expense, a negative suggested contribution, and rounding of shares (the sum stays equal to the total).
 
 ## Step 3: Alone
 
@@ -47,7 +47,7 @@ Done when:
 
 ## Step 4: Together
 
-To do: invitation (08), balance (09), "Who is it for?" (06), joint account in home and calendar, target and leaving the household (13).
+To do: invitation (08), also offered on the last page of the guided start (03), balance (09), "Who is it for?" (06), joint account in home and calendar, target and leaving the household (13).
 
 Done when:
 
@@ -59,7 +59,7 @@ Done when:
 
 ## Step 5: Plan ahead
 
-To do: year (10), review (11), reminders (12) with the note "Notifications coming soon", phone registration turned off by `EXPO_PUBLIC_PUSH_ENABLED=false`, account deletion through an Edge Function.
+To do: year (10), review (11), reminders (12), opened from the home screen, with the note "Notifications coming soon", phone registration turned off by `EXPO_PUBLIC_PUSH_ENABLED=false`, account deletion through an Edge Function.
 
 Done when:
 

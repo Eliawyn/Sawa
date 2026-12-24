@@ -4,7 +4,7 @@ import { theme } from '@/theme';
 
 import { AppText } from './app-text';
 
-type Variant = 'primary' | 'outline' | 'plain' | 'link';
+type Variant = 'primary' | 'outline' | 'plain' | 'link' | 'danger';
 
 type Props = Omit<PressableProps, 'children' | 'style'> & {
   label: string;
@@ -15,7 +15,13 @@ type Props = Omit<PressableProps, 'children' | 'style'> & {
 };
 
 export function Button({ label, variant = 'primary', small, loading, disabled, ...props }: Props) {
-  const color = { primary: 'onPrimary', outline: 'text', plain: 'text', link: 'link' } as const;
+  const color = {
+    primary: 'onPrimary',
+    outline: 'text',
+    plain: 'text',
+    link: 'link',
+    danger: 'onPrimary',
+  } as const;
   const inactive = disabled || loading;
   return (
     <Pressable
@@ -60,6 +66,7 @@ const styles = StyleSheet.create({
   outline: { backgroundColor: theme.colors.card, borderWidth: 2, borderColor: theme.colors.bar },
   plain: { backgroundColor: theme.colors.card },
   link: { minHeight: theme.minTouch, paddingHorizontal: 0 },
+  danger: { backgroundColor: theme.colors.danger },
   small: { minHeight: theme.minTouch, borderRadius: theme.radius.tile, paddingHorizontal: 14 },
   dimmed: { opacity: 0.7 },
   label: { textAlign: 'center' },

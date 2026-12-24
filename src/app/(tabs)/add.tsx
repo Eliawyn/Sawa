@@ -1,5 +1,4 @@
-import { EmptyTab } from '@/screens/empty-tab';
-
+/** Never shown: the add button opens /movement on top of the tabs. */
 export default function AddRoute() {
-  return <EmptyTab title="tabs.add" />;
+  return null;
 }

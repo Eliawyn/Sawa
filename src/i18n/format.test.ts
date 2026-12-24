@@ -23,7 +23,7 @@ describe('documented examples', () => {
 test('amounts: zero, negative, and cents with a trailing zero', () => {
   expect(plain(formatAmount(0, 'fr'))).toBe('0 €');
   expect(plain(formatAmount(110050, 'fr'))).toBe('1 100,50 €');
-  expect(formatAmount(-21800, 'en')).toBe('-€218');
+  expect(formatAmount(-21800, 'en')).toBe('−€218');
 });
 
 test('percentages', () => {

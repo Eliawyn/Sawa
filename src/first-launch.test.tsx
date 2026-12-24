@@ -1,9 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { getLocales, useLocales } from 'expo-localization';
+import { Dimensions } from 'react-native';
 import { renderRouter } from 'expo-router/testing-library';
 
 import { supabase } from '@/lib/supabase';
+import { fakeDatabase, newAccount } from '@/test-utils/fake-database';
 
 jest.mock('expo-localization', () => ({ getLocales: jest.fn(), useLocales: jest.fn() }));
 jest.mock('@expo-google-fonts/plus-jakarta-sans', () => ({ useFonts: () => [true, null] }));
@@ -12,15 +14,6 @@ type AuthListener = Parameters<typeof supabase.auth.onAuthStateChange>[0];
 let emit: AuthListener;
 
 const session = { user: { id: 'user-1', email: 'ada@example.com' } } as never;
-
-/** Stands in for the profiles table, the only one read in step 1. */
-function mockProfiles() {
-  const query: Record<string, unknown> = {};
-  for (const method of ['select', 'update', 'eq', 'neq']) query[method] = () => query;
-  query.single = async () => ({ data: { display_name: 'Ada' }, error: null });
-  query.then = (resolve: (value: unknown) => void) => resolve({ error: null });
-  jest.spyOn(supabase, 'from').mockReturnValue(query as never);
-}
 
 async function launch(phoneLanguage: string) {
   const locales = [{ languageCode: phoneLanguage }];
@@ -31,7 +24,7 @@ async function launch(phoneLanguage: string) {
 
 beforeEach(async () => {
   await AsyncStorage.clear();
-  mockProfiles();
+  fakeDatabase(newAccount());
   jest
     .spyOn(supabase.auth, 'getSession')
     .mockResolvedValue({ data: { session: null }, error: null });
@@ -45,7 +38,7 @@ test('the intro goes through three pages, then never comes back', async () => {
   await launch('fr');
   expect(await screen.findByText('Sache combien il te faut')).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: 'Suivant' }));
-  expect(screen.getByText('Partage sans vous rembourser')).toBeTruthy();
+  expect(screen.getByLabelText('Étape 2 sur 3')).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: 'Suivant' }));
   await fireEvent.press(screen.getByRole('button', { name: 'Commencer' }));
   expect(await screen.findByText('Tes dépenses fixes, sans surprise')).toBeTruthy();
@@ -54,6 +47,19 @@ test('the intro goes through three pages, then never comes back', async () => {
   await screen.unmount();
   await launch('fr');
   expect(await screen.findByText('Tes dépenses fixes, sans surprise')).toBeTruthy();
+});
+
+test('swiping also goes through the intro', async () => {
+  await launch('fr');
+  const pages = await screen.findByTestId('intro-pages');
+  const { width } = Dimensions.get('window');
+  const swipeTo = (page: number) =>
+    fireEvent(pages, 'momentumScrollEnd', { nativeEvent: { contentOffset: { x: page * width } } });
+  await swipeTo(2);
+  expect(screen.getByLabelText('Étape 3 sur 3')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Commencer' })).toBeTruthy();
+  await swipeTo(1);
+  expect(screen.getByLabelText('Étape 2 sur 3')).toBeTruthy();
 });
 
 test('the intro can be skipped, in English on a phone in another language', async () => {

@@ -3,10 +3,12 @@ import { movement } from './example.fixture';
 import type { Unit } from './movement';
 import {
   anchorBefore,
+  isDayOfYear,
   monthlyAnchor,
   nextOccurrence,
   occurrencesBetween,
   previousOccurrence,
+  yearlyAnchor,
 } from './occurrences';
 
 test.each(examples.dates)('documented dates from $first_date', (example) => {
@@ -91,4 +93,13 @@ test('a day of the month starts in this month, or in the last one that has it', 
   expect(monthlyAnchor(1, '2026-12-24')).toBe('2026-12-01');
   expect(monthlyAnchor(27, '2026-12-24')).toBe('2026-12-27');
   expect(monthlyAnchor(31, '2027-02-10')).toBe('2027-01-31');
+});
+
+test('a day of the year', () => {
+  expect(yearlyAnchor(20, 1, '2026-12-24')).toBe('2027-01-20');
+  expect(yearlyAnchor(5, 12, '2026-12-24')).toBe('2026-12-05');
+  expect(yearlyAnchor(29, 2, '2026-12-24')).toBe('2024-02-29');
+  expect(isDayOfYear(29, 2)).toBe(true);
+  expect(isDayOfYear(30, 2)).toBe(false);
+  expect(isDayOfYear(1, 13)).toBe(false);
 });

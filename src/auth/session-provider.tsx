@@ -67,3 +67,10 @@ export function useSession(): SessionContextValue {
   if (!value) throw new Error('useSession must be used inside SessionProvider');
   return value;
 }
+
+/** For screens that only exist while someone is signed in. */
+export function useUserId(): string {
+  const { state } = useSession();
+  // Screens stay on screen for a moment after signing out: nothing is read for an empty id.
+  return state.status === 'signedIn' ? state.session.user.id : '';
+}

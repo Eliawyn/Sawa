@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -7,12 +6,12 @@ import { Card } from '@/components/card';
 import { Screen } from '@/components/screen';
 
 type Props = {
-  title: 'tabs.home' | 'tabs.calendar' | 'tabs.add' | 'tabs.together' | 'tabs.year';
-  action?: ReactNode;
+  title: 'tabs.together' | 'tabs.year';
+  text: 'tabs.togetherSoon' | 'tabs.yearSoon';
 };
 
 /** Stands in for the tabs built in the next steps. */
-export function EmptyTab({ title, action }: Props) {
+export function EmptyTab({ title, text }: Props) {
   const { t } = useTranslation();
   return (
     <Screen inTabs>
@@ -20,10 +19,9 @@ export function EmptyTab({ title, action }: Props) {
         <AppText variant="title" style={styles.title}>
           {t(title)}
         </AppText>
-        {action}
       </View>
       <Card>
-        <AppText color="textMuted">{t('tabs.empty')}</AppText>
+        <AppText color="textMuted">{t(text)}</AppText>
       </Card>
     </Screen>
   );

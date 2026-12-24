@@ -4,20 +4,21 @@ export type Locale = 'fr' | 'en';
 
 const INTL_LOCALE: Record<Locale, string> = { fr: 'fr-BE', en: 'en-GB' };
 
-/** Whole amounts have no decimals; the others always have two. */
+/** Whole amounts have no decimals; the others always have two. Negative ones get a real minus. */
 export function formatAmount(cents: number, locale: Locale): string {
   const digits = cents % 100 === 0 ? 0 : 2;
-  return new Intl.NumberFormat(INTL_LOCALE[locale], {
+  const amount = new Intl.NumberFormat(INTL_LOCALE[locale], {
     style: 'currency',
     currency: 'EUR',
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
-  }).format(cents / 100);
+  }).format(Math.abs(cents) / 100);
+  return cents < 0 ? `−${amount}` : amount;
 }
 
-/** "+2 300 €" or "−20 €", with a real minus sign. */
+/** "+2 300 €" or "−20 €". */
 export function formatSignedAmount(cents: number, locale: Locale): string {
-  return `${cents < 0 ? '−' : '+'}${formatAmount(Math.abs(cents), locale)}`;
+  return `${cents < 0 ? '' : '+'}${formatAmount(cents, locale)}`;
 }
 
 /** What an amount field shows: "1368" or "12,50", without the currency. */

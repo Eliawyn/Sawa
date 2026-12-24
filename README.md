@@ -26,6 +26,8 @@ Scan the QR code with an iPhone that has Expo Go. `npm run phone` uses the Mac's
 | `src/app` | Routes, and nothing else |
 | `src/screens` | Content of the screens |
 | `src/components` | Shared components |
+| `src/calculations` | Dates, forecast, spreading, balance and review, as pure functions |
+| `src/data` | What the app reads from Supabase and writes to it |
 | `src/auth`, `src/i18n`, `src/lib` | Sign-in, languages, Supabase client and errors |
 | `supabase` | Database migrations and local configuration |
 | `docs` | Spec, build steps and design |

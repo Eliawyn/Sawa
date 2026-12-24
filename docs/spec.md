@@ -40,6 +40,7 @@ Until you are linked to someone, "Who is it for?" and the joint account do not a
 - Every occurrence is computed from the first date, never from the previous one. An expense on the 31st therefore falls on 28 February, then 31 March.
 - A quarter is 3 months.
 - When an amount is edited, the app asks whether it is a correction or a change from a given date. A correction replaces the amount. A change creates a new version (`change_amount`) and keeps the old one, which makes it possible to show the trend.
+- Stopping an expense keeps the past months. Deleting it removes it from the past months too.
 
 ### Forecast per account
 
@@ -60,6 +61,10 @@ The app answers one question for each account, including the joint one: will the
 | Lowest balance | −€218, on the 25th | €300, on the 15th |
 | Shown | €218 short | Enough, €300 will be left |
 | Left to live on | €900 |  |
+
+From the 20th, the home screen shows the coming month, and the current one before that. An arrow switches between the two. For the current month, the figure is what to have today, for what is still to come.
+
+The balance typed in is carried forward with everything planned since: the app then says "Expected balance". On the day it was typed in, the app cannot know what the bank already counted. To be safe, that day's outgoing amounts are still to come and its income is already included.
 
 The month's total is not enough: here income exceeds outgoing amounts, but the salary arrives after the insurance.
 
@@ -118,7 +123,9 @@ The thirteen screens exist as mockups. There is no general settings page: each s
 
 The calendar only shows your account and the joint one. What your partner pays from their account for both of you only appears in "Together".
 
-In the guided start, a ticked expense without an amount is not created: the home screen offers to complete it later. Nothing is ticked in advance. Added expenses are "Me" and can be edited afterwards.
+In the guided start, a ticked expense without an amount is not created: the home screen offers to complete it later. Nothing is ticked in advance. Added expenses are "Me" and can be edited afterwards. Monthly ones start this month, even if the day has passed, so that the totals of the current month are right. The list of expenses to complete stays on the phone.
+
+An expense in the Savings category is saved as savings.
 
 **Style**: pastel, sky blue and peach. Colors go through a theme, never hard-coded in screens. Font: Plus Jakarta Sans. Very rounded cards.
 

@@ -115,6 +115,8 @@ export type MonthForecast = Need & {
   month: IsoMonth;
   /** Day the figure applies to: the 1st, or today once the month has started. */
   from: IsoDate;
+  /** False once nothing more goes out before the end of the month. */
+  outgoingLeft: boolean;
   /** Totals of the whole month, whatever the day. */
   totals: Totals;
   /** Null until a balance is typed in. */
@@ -156,6 +158,7 @@ export function forecastMonth(input: {
     month,
     from,
     ...computeNeed(entries),
+    outgoingLeft: entries.some(({ cents }) => cents < 0),
     totals: totals(entriesBetween(movements, account, firstDay(month), to)),
     balance: outlook,
   };

@@ -13,6 +13,7 @@ const { text: sizes, colors } = theme;
 const variants = StyleSheet.create({
   hero: { fontFamily: fonts.bold, fontSize: sizes.hero, lineHeight: 62, letterSpacing: -1.7 },
   headline: { fontFamily: fonts.bold, fontSize: 28, lineHeight: 34, letterSpacing: -0.8 },
+  amount: { fontFamily: fonts.bold, fontSize: 26, lineHeight: 32, letterSpacing: -0.8 },
   title: { fontFamily: fonts.bold, fontSize: sizes.title, lineHeight: 30, letterSpacing: -0.5 },
   section: { fontFamily: fonts.bold, fontSize: sizes.section, lineHeight: 22 },
   body: { fontFamily: fonts.medium, fontSize: sizes.body, lineHeight: 22 },
