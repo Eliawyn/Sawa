@@ -1,13 +1,14 @@
-import { DateTimePicker } from '@expo/ui/community/datetime-picker';
 import { useState } from 'react';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { localDate, type IsoDate } from '@/calculations/dates';
+import { dayOfMonth, monthOf, type IsoDate } from '@/calculations/dates';
 import { formatFullDate } from '@/i18n/format';
 import { useLanguage } from '@/i18n/language-provider';
 import { theme } from '@/theme';
 
 import { AppText, fonts } from './app-text';
+import { MonthDays } from './month-days';
+import { MonthHeader } from './month-header';
 
 type Props = {
   label: string;
@@ -18,21 +19,38 @@ type Props = {
   onChange: (date: IsoDate) => void;
 };
 
-/** A date on one line. Pressing it opens the calendar of the phone. */
+/** A date on one line. Pressing it opens a calendar that looks like the one of the app. */
 export function DateRow({ label, value, placeholder, today, onChange }: Props) {
   const { locale } = useLanguage();
-  const [open, setOpen] = useState(false);
+  // Null while the calendar is closed.
+  const [month, setMonth] = useState<string | null>(null);
   const text = value ? formatFullDate(value, locale) : placeholder;
 
-  function toggle() {
-    setOpen(!open);
-    // The iOS calendar opens with today selected and says nothing when that same day is pressed.
-    if (!open && !value && Platform.OS === 'ios') onChange(today);
-  }
-
-  function pick(date: Date) {
-    setOpen(false);
-    onChange(localDate(date));
+  function renderDay(date: IsoDate) {
+    const selected = date === value;
+    return (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={formatFullDate(date, locale)}
+        accessibilityState={{ selected }}
+        onPress={() => {
+          setMonth(null);
+          onChange(date);
+        }}
+        style={({ pressed }) => [
+          styles.day,
+          date === today && styles.today,
+          selected && styles.selected,
+          pressed && styles.pressed,
+        ]}>
+        <AppText
+          variant="label"
+          color={selected ? 'onPrimary' : 'text'}
+          maxFontSizeMultiplier={1.3}>
+          {dayOfMonth(date)}
+        </AppText>
+      </Pressable>
+    );
   }
 
   return (
@@ -41,8 +59,8 @@ export function DateRow({ label, value, placeholder, today, onChange }: Props) {
         accessibilityRole="button"
         accessibilityLabel={label}
         accessibilityValue={{ text }}
-        accessibilityState={{ expanded: open }}
-        onPress={toggle}
+        accessibilityState={{ expanded: month !== null }}
+        onPress={() => setMonth(month === null ? monthOf(value ?? today) : null)}
         style={styles.row}>
         <AppText variant="label" style={styles.label}>
           {label}
@@ -51,30 +69,29 @@ export function DateRow({ label, value, placeholder, today, onChange }: Props) {
           {text}
         </AppText>
       </Pressable>
-      {open && (
-        <DateTimePicker
-          value={noon(value ?? today)}
-          mode="date"
-          display={Platform.OS === 'ios' ? 'inline' : 'default'}
-          onValueChange={(_, date) => pick(date)}
-          onDismiss={() => setOpen(false)}
-          accentColor={theme.colors.primary}
-          themeVariant="light"
-          locale={locale === 'fr' ? 'fr_BE' : 'en_GB'}
-        />
+      {month !== null && (
+        <View style={styles.calendar}>
+          <MonthHeader variant="section" month={month} onChange={setMonth} />
+          <MonthDays month={month} renderDay={renderDay} />
+        </View>
       )}
     </View>
   );
-}
-
-/** The picker works in the phone's time zone. Noon keeps the same day in all of them. */
-function noon(date: IsoDate): Date {
-  const [year, month, day] = date.split('-').map(Number);
-  return new Date(year, month - 1, day, 12);
 }
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: theme.minTouch },
   label: { flexShrink: 1, fontSize: 14 },
   value: { flex: 1, textAlign: 'right', fontSize: 14, fontFamily: fonts.bold },
+  calendar: { gap: 4, paddingBottom: 8 },
+  day: {
+    minHeight: theme.minTouch,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: theme.radius.chip,
+    borderCurve: 'continuous',
+  },
+  today: { backgroundColor: theme.colors.background },
+  selected: { backgroundColor: theme.colors.primary },
+  pressed: { opacity: 0.7 },
 });

@@ -37,7 +37,8 @@ export function errorKey(error: unknown): ErrorKey {
   }
   if (
     name === 'AuthRetryableFetchError' ||
-    /network request failed|failed to fetch/i.test(String(message ?? ''))
+    // "fetch failed: Could not connect to the server." comes from Expo's own fetch.
+    /network request failed|failed to fetch|fetch failed/i.test(String(message ?? ''))
   ) {
     return 'errors.network';
   }

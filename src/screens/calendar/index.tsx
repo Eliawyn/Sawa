@@ -3,16 +3,16 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { firstDay, lastDay, monthOf, shiftMonth, type IsoDate } from '@/calculations/dates';
+import { firstDay, lastDay, monthOf, type IsoDate } from '@/calculations/dates';
 import { entriesBetween, totals } from '@/calculations/forecast';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
-import { IconButton } from '@/components/icon-button';
+import { MonthHeader } from '@/components/month-header';
 import { MovementRow } from '@/components/movement-row';
 import { Screen } from '@/components/screen';
 import { useAppData, useDataState } from '@/data/data-provider';
-import { formatAmount, formatLongDate, formatMonthTitle, formatSignedAmount } from '@/i18n/format';
+import { formatAmount, formatLongDate, formatSignedAmount } from '@/i18n/format';
 import { useLanguage } from '@/i18n/language-provider';
 import { theme } from '@/theme';
 
@@ -38,27 +38,9 @@ function CalendarContent() {
   const day = selected && monthOf(selected) === month ? selected : null;
   const shown = day ? entries.filter(({ date }) => date === day) : entries;
 
-  const move = (by: number) => router.setParams({ month: shiftMonth(month, by) });
-
   return (
     <Screen inTabs>
-      <View style={styles.header}>
-        <IconButton
-          icon="caret-left"
-          background="background"
-          label={t('calendar.previousMonth')}
-          onPress={() => move(-1)}
-        />
-        <AppText variant="title" accessibilityLiveRegion="polite" style={styles.title}>
-          {formatMonthTitle(month, locale)}
-        </AppText>
-        <IconButton
-          icon="caret-right"
-          background="background"
-          label={t('calendar.nextMonth')}
-          onPress={() => move(1)}
-        />
-      </View>
+      <MonthHeader month={month} onChange={(next) => router.setParams({ month: next })} />
 
       <Card accessible background="me" style={styles.account}>
         <AppText variant="label" style={styles.small}>
@@ -113,8 +95,6 @@ function CalendarContent() {
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  title: { flex: 1, textAlign: 'center' },
   account: { gap: 0, paddingVertical: 12, paddingHorizontal: 16, borderRadius: theme.radius.button },
   small: { fontSize: theme.text.caption },
   list: { gap: 0, paddingTop: 8, paddingBottom: 8 },

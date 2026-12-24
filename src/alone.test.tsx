@@ -9,7 +9,6 @@ import { fakeDatabase, movementRow, newAccount, USER_ID } from '@/test-utils/fak
 
 jest.mock('expo-localization', () => ({ useLocales: jest.fn() }));
 jest.mock('@expo-google-fonts/plus-jakarta-sans', () => ({ useFonts: () => [true, null] }));
-jest.mock('@expo/ui/community/datetime-picker', () => ({ DateTimePicker: () => null }));
 
 const session = { user: { id: USER_ID, email: 'ada@example.com' } } as never;
 
@@ -113,6 +112,50 @@ test('typing a balance shows what is missing', async () => {
   expect(tables.accounts[0].balance_cents).toBe(68200);
   // Nothing about a household while there is none.
   expect(screen.queryByText(/joint/i)).toBeNull();
+});
+
+test('adds an income on a date chosen in the calendar', async () => {
+  const tables = fakeDatabase(newAccount());
+  await launch('fr', '/movement');
+  await fireEvent.press(await screen.findByRole('radio', { name: 'Entrée' }));
+  await fireEvent.changeText(screen.getByLabelText('Nom'), 'Salaire');
+  await fireEvent.changeText(screen.getByLabelText('Montant (€)'), '2300');
+  await fireEvent.press(screen.getByRole('button', { name: 'Prochaine date' }));
+  expect(screen.getByText('Décembre 2026')).toBeTruthy();
+  await fireEvent.press(screen.getByRole('button', { name: 'Mois suivant' }));
+  await fireEvent.press(screen.getByRole('button', { name: text('25 janvier 2027') }));
+  // Choosing a day closes the calendar.
+  expect(screen.queryByText('Janvier 2027')).toBeNull();
+  await fireEvent.press(screen.getByRole('button', { name: 'Ajouter' }));
+  await waitFor(() =>
+    expect(tables.movements).toMatchObject([
+      { name: 'Salaire', kind: 'income', amount_cents: 230000, first_date: '2027-01-25' },
+    ]),
+  );
+});
+
+test('edits the name and the date of an income', async () => {
+  const tables = newAccount();
+  tables.movements = [
+    movementRow({
+      id: 'pay',
+      name: 'Pay',
+      kind: 'income',
+      amount_cents: 230000,
+      first_date: '2026-12-27',
+    }),
+  ];
+  fakeDatabase(tables);
+  await launch('en', '/movement?id=pay');
+  await fireEvent.changeText(await screen.findByLabelText('Name'), 'Salary');
+  await fireEvent.press(screen.getByRole('button', { name: 'Next date' }));
+  await fireEvent.press(screen.getByRole('button', { name: '28 December 2026' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
+  await waitFor(() =>
+    expect(tables.movements).toMatchObject([
+      { name: 'Salary', kind: 'income', first_date: '2026-12-28' },
+    ]),
+  );
 });
 
 describe('editing an amount', () => {
