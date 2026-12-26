@@ -251,6 +251,22 @@ Each step gives something to try on both phones.
 - Publication on the App Store and Google Play
 - Subscription, with a couple plan cheaper than two single ones. First price idea: €2.99 a month alone, €4.49 for a couple. One person pays and the whole household benefits.
 
+### Idea: approximate budgets
+
+Requested by the owner on 2026-12-24. Not planned in a step yet, and not to be built before it is.
+
+Some spending comes back without a fixed amount or date, such as groceries. The person gives a range and a rhythm: "Groceries, between €50 and €150 a week". The forecast then shows a range as well.
+
+- **Low and high**: each forecast figure is computed twice, once with the lowest amounts and once with the highest. For four weeks, the example adds €200 to €600.
+- **Fixed expenses stay readable on their own**: the amount to have for them is certain, the budgets are an estimate.
+
+To decide before building:
+
+- Does the main figure of the home screen include budgets, and does it use the high amount to be safe?
+- On which days does a weekly budget count in the day-by-day balance, and what happens to a week shared by two months?
+- Does the person type what they really spent, so that predictions improve, or is the range enough?
+- For a couple, does a shared budget count in the balance between partners?
+
 ## After version 1: landscapes
 
 The home screen will show a landscape shaped by the month. You feel whether the month will be heavy before even reading the figure. None of this is to be built in version 1.
