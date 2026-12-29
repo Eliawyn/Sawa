@@ -267,6 +267,22 @@ To decide before building:
 - Does the person type what they really spent, so that predictions improve, or is the range enough?
 - For a couple, does a shared budget count in the balance between partners?
 
+### Idea: link two phones with a QR code
+
+Requested by the owner on 2026-12-29. It concerns the invitation of step 4 (screen 08). Not planned in that step yet, and not to be built before it is.
+
+Two people sitting together link their accounts in one quick action. Scanning becomes the first choice, and typing the code the second one.
+
+- **Show**: one phone displays a QR code holding the invitation code that already exists, single-use and with an end date.
+- **Scan**: the other person opens the app, signed in, and points the camera at it. The server then links the two accounts, as it does for a typed code.
+- **Typing the code** stays available: for two people who are apart, or when the camera is refused.
+
+To decide before building:
+
+- Does the person who scans confirm before linking, with the first name of the other person shown?
+- How does the phone showing the QR code learn that the link is made, so that both screens move on together?
+- What happens when the QR code is scanned with the iPhone camera instead of the app?
+
 ## After version 1: landscapes
 
 The home screen will show a landscape shaped by the month. You feel whether the month will be heavy before even reading the figure. None of this is to be built in version 1.
